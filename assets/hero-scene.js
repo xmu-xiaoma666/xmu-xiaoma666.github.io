@@ -1,4 +1,7 @@
-import * as THREE from 'three';
+import * as THREE from 'three/src/Three.Core.js';
+import { seededRandom } from 'three/src/math/MathUtils.js';
+import colorSpace from 'three/src/renderers/shaders/ShaderChunk/colorspace_pars_fragment.glsl.js';
+import { createPass } from './hero-pass.js';
 
 const host = document.querySelector('.hero-scene');
 const toggle = document.getElementById('motion-toggle');
@@ -77,33 +80,26 @@ function ribbonGeometry() {
     route[4*i + 1] -= origin.y;
     route[4*i + 2] -= origin.z;
   }
-  const track = new THREE.DataTexture(route, segments, 3, THREE.RGBAFormat, THREE.FloatType);
-  track.needsUpdate = true;
-  return { geometry, track };
+  return { geometry, route, segments };
 }
 
 // Sample the same curve and moving frame as the ribbon in the vertex shader.
 // This keeps particles attached through drags, without streaming new positions every frame.
-function particleStream(track, daylight) {
-  const geometry = new THREE.BufferGeometry();
+function particleStream(gl) {
   const count = 7200;
   const seeds = new Float32Array(count * 3);
-  const random = () => THREE.MathUtils.seededRandom();
-  THREE.MathUtils.seededRandom(47);
+  seededRandom(47);
   for (let i = 0; i < count; i++) {
     seeds[3*i] = (i * .618033989) % 1;
-    seeds[3*i + 1] = random();
-    seeds[3*i + 2] = random();
+    seeds[3*i + 1] = seededRandom();
+    seeds[3*i + 2] = seededRandom();
   }
-  geometry.setAttribute('position', new THREE.BufferAttribute(seeds, 3));
-  const material = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: { track: {value:track}, time: {value:0}, size: {value:1}, daylight },
+  return createPass(gl, {
+    attributes: {position: new THREE.BufferAttribute(seeds, 3)},
     vertexShader: `
       uniform sampler2D track;
       uniform float time, size, daylight;
-      varying vec4 tint;
+      out vec4 tint;
       vec3 sampleFrame(float u, int row) {
         int width = textureSize(track,0).x;
         float f = fract(u)*float(width);
@@ -135,25 +131,26 @@ function particleStream(track, daylight) {
         gl_PointSize = max(1.,size*(1.1+1.65*brilliance+.68*pulse)*12./-view.z);
       }`,
     fragmentShader: `
-      varying vec4 tint;
+      in vec4 tint;
       void main() {
         float distanceToCenter = length(gl_PointCoord-.5);
-        gl_FragColor = vec4(tint.rgb, tint.a*(1.-smoothstep(.24,.5,distanceToCenter)));
+        result = vec4(tint.rgb, tint.a*(1.-smoothstep(.24,.5,distanceToCenter)));
       }`
   });
-  const stream = new THREE.Points(geometry,material);
-  stream.frustumCulled = false;
-  return stream;
 }
 
 // Analytic studio reflections keep the metallic surface usable offline, without
 // a separate HDR texture or the cost of a multi-pass transmission material.
-function titanium() {
-  return new THREE.ShaderMaterial({
-    uniforms: { daylight: {value: Number(isLight())} },
+function titanium(gl, geometry) {
+  return createPass(gl, {
+    attributes: geometry.attributes,
+    index: geometry.index,
     vertexShader: `
-      varying vec3 surface, facing;
-      varying vec2 strip;
+      in vec3 normal;
+      in vec2 uv;
+      uniform mat3 normalMatrix;
+      out vec3 surface, facing;
+      out vec2 strip;
       void main() {
         vec4 view = modelViewMatrix * vec4(position, 1.0);
         surface = view.xyz;
@@ -162,9 +159,10 @@ function titanium() {
         gl_Position = projectionMatrix * view;
       }`,
     fragmentShader: `
+      ${colorSpace}
       uniform float daylight;
-      varying vec3 surface, facing;
-      varying vec2 strip;
+      in vec3 surface, facing;
+      in vec2 strip;
       float band(float x, float width) { float a = x/width; return exp(-a*a); }
       void main() {
         vec3 n = normalize(facing);
@@ -190,22 +188,33 @@ function titanium() {
         color += edge * mix(vec3(.89,.97,1.),vec3(.09,.15,.24),daylight);
         color = color / (.98 + color * .42);
         color *= .97 - daylight*.16;
-        gl_FragColor = vec4(color,1.0);
-        #include <colorspace_fragment>
+        result = sRGBTransferOETF(vec4(color,1.0));
       }`
   });
 }
 
-function initScene(renderer) {
-  const scene = new THREE.Scene();
+function initScene(gl) {
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 24);
   camera.position.z = 12;
-  const {geometry, track} = ribbonGeometry();
-  const ribbon = new THREE.Mesh(geometry, titanium());
-  const stream = particleStream(track, ribbon.material.uniforms.daylight);
-  ribbon.add(stream);
-  scene.add(ribbon);
-  const canvas = renderer.domElement;
+  camera.updateMatrixWorld();
+  const ribbon = new THREE.Object3D();
+  const {geometry, route, segments} = ribbonGeometry();
+  const canvas = gl.canvas;
+  let surface, particles, particleCount, pointSize;
+  let showParticles = true, daylight = Number(isLight());
+  function upload() {
+    surface = titanium(gl, geometry);
+    particles = particleStream(gl);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, segments, 3, 0, gl.RGBA, gl.FLOAT, route);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.CULL_FACE);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  upload();
   host.append(canvas);
   let paused = reduced.matches || navigator.connection?.saveData === true;
   let active = true, frame = 0, previous = 0, clock = 0;
@@ -215,7 +224,7 @@ function initScene(renderer) {
 
   function render(now) {
     frame = 0;
-    if (!active || document.hidden || renderer.getContext().isContextLost()) return;
+    if (!active || document.hidden || gl.isContextLost()) return;
     if (!paused && !drag) {
       frame = requestAnimationFrame(render);
       if (now - previous < 1000 / 60 - 1) return;
@@ -226,8 +235,23 @@ function initScene(renderer) {
     ribbon.rotation.set(.29 + pitch + .16*Math.sin(clock*.46) + smooth.y,
       -.36 + yaw + .34*Math.sin(clock*.32) + smooth.x,
       -.23 + clock*.083, 'YXZ');
-    stream.material.uniforms.time.value = clock;
-    renderer.render(scene, camera);
+    ribbon.updateMatrix();
+    ribbon.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse, ribbon.matrix);
+    ribbon.normalMatrix.getNormalMatrix(ribbon.modelViewMatrix);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    surface.bind(camera, ribbon, daylight);
+    gl.uniformMatrix3fv(surface.normalMatrix, false, ribbon.normalMatrix.elements);
+    gl.drawElements(gl.TRIANGLES, geometry.index.count, gl.UNSIGNED_SHORT, 0);
+    if (showParticles) {
+      gl.enable(gl.BLEND);
+      gl.depthMask(false);
+      particles.bind(camera, ribbon, daylight);
+      gl.uniform1f(particles.time, clock);
+      gl.uniform1f(particles.size, pointSize);
+      gl.drawArrays(gl.POINTS, 0, particleCount);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
     if (!host.dataset.ready) host.dataset.ready = 'true';
   }
   function wake() {
@@ -239,10 +263,13 @@ function initScene(renderer) {
     camera.aspect = width / height;
     camera.zoom = .84 * Math.min(1, camera.aspect);
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-    stream.material.uniforms.size.value = renderer.getPixelRatio() * Math.min(1.2, Math.max(.72, Math.min(width, height)/510));
-    stream.geometry.setDrawRange(0, width < 520 ? 3300 : Infinity);
-    renderer.setSize(width, height, false);
+    const ratio = Math.min(window.devicePixelRatio, 1.75);
+    pointSize = ratio * Math.min(1.2, Math.max(.72, Math.min(width, height)/510));
+    particleCount = width < 520 ? 3300 : particles.count;
+    canvas.width = Math.floor(width * ratio);
+    canvas.height = Math.floor(height * ratio);
+    // Match Three.js pixel rounding on fractional device scales.
+    gl.viewport(0, 0, Math.round(width * ratio), Math.round(height * ratio));
     wake();
   }
   function label() {
@@ -250,9 +277,9 @@ function initScene(renderer) {
     toggle.title = paused ? (zh ? '播放动效' : 'Play animation') : (zh ? '暂停动效' : 'Pause animation');
     toggle.setAttribute('aria-label', toggle.title);
     toggle.setAttribute('aria-pressed', String(!paused));
-    particlesToggle.title = stream.visible ? (zh ? '隐藏粒子' : 'Hide particles') : (zh ? '显示粒子' : 'Show particles');
+    particlesToggle.title = showParticles ? (zh ? '隐藏粒子' : 'Hide particles') : (zh ? '显示粒子' : 'Show particles');
     particlesToggle.setAttribute('aria-label', particlesToggle.title);
-    particlesToggle.setAttribute('aria-pressed', String(stream.visible));
+    particlesToggle.setAttribute('aria-pressed', String(showParticles));
   }
   function setPaused(value) {
     paused = value;
@@ -261,7 +288,7 @@ function initScene(renderer) {
   }
   toggle.onclick = () => setPaused(!paused);
   particlesToggle.onclick = () => {
-    stream.visible = !stream.visible;
+    showParticles = !showParticles;
     label();
     wake();
   };
@@ -289,7 +316,11 @@ function initScene(renderer) {
     delete host.dataset.ready;
     toggle.hidden = particlesToggle.hidden = true;
   });
-  canvas.addEventListener('webglcontextrestored', () => { toggle.hidden = particlesToggle.hidden = false; resize(); });
+  canvas.addEventListener('webglcontextrestored', () => {
+    upload();
+    toggle.hidden = particlesToggle.hidden = false;
+    resize();
+  });
   document.addEventListener('visibilitychange', wake);
   new ResizeObserver(resize).observe(host);
   new IntersectionObserver(([entry]) => {
@@ -299,13 +330,13 @@ function initScene(renderer) {
   toggle.hidden = particlesToggle.hidden = false;
   label();
   resize();
-  return () => { ribbon.material.uniforms.daylight.value = Number(isLight()); wake(); };
+  return () => { daylight = Number(isLight()); wake(); };
 }
 
 let relight;
 const viewport = document.createElement('canvas');
 const context = viewport.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'low-power'});
-if (context) relight = initScene(new THREE.WebGLRenderer({canvas: viewport, context, alpha:true, antialias:true}));
+if (context) relight = initScene(context);
 
 dark.addEventListener('change', () => relight?.());
 new MutationObserver(() => relight?.()).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});

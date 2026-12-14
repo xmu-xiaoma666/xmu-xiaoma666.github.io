@@ -9,7 +9,7 @@ const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
   const script = document.createElement('script');
-  script.src = './imgs/hero-scene.bundle.js?v=2';
+  script.src = './imgs/hero-scene.bundle.js?v=3';
   script.async = true;
   document.head.append(script);
 });

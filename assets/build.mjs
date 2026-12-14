@@ -24,6 +24,12 @@ const page = new URL('../index.html', import.meta.url);
 let html = await readFile(page, 'utf8');
 for (const file of outputFiles) {
   const name = basename(file.path);
+  if (name === 'hero-scene.bundle.js') {
+    const license = await readFile(new URL('../node_modules/three/LICENSE', import.meta.url), 'utf8');
+    await writeFile(file.path, `/*! Three.js: see ${name}.LEGAL.txt */\n${file.text}`);
+    await writeFile(`${file.path}.LEGAL.txt`, license);
+    continue;
+  }
   if (name !== 'site.bundle.css' && name !== 'site.bundle.js') {
     await writeFile(file.path, file.contents);
     continue;
