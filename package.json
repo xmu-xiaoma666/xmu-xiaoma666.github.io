@@ -2,7 +2,8 @@
   "name": "yiwei-ma-homepage",
   "private": true,
   "scripts": {
-    "build:hero": "node assets/build-hero.mjs"
+    "build": "node assets/build.mjs",
+    "build:hero": "npm run build"
   },
   "devDependencies": {
     "esbuild": "0.27.3",

@@ -25,11 +25,21 @@ function ribbonGeometry() {
   const segments = 384;
   const sides = 56;
   const frames = path.computeFrenetFrames(segments, true);
-  const vertices = [], texture = [], indices = [];
+  const count = segments * sides;
+  const vertices = new Float32Array(count * 3);
+  const texture = new Float32Array(count * 2);
+  const indices = new Uint16Array(count * 6);
   const route = new Float32Array(segments * 3 * 4);
+  const point = new THREE.Vector3();
   const along = new THREE.Vector3();
   const around = new THREE.Vector3();
   const softSquare = value => Math.sign(value) * Math.pow(Math.abs(value), .69);
+  // The same cross-section is swept along every frame of the path.
+  const profile = Array.from({length: sides}, (_, side) => {
+    const angle = 2 * Math.PI * side / sides;
+    const v = Math.sin(angle);
+    return {u: softSquare(Math.cos(angle)), v, height: .30 * softSquare(v)};
+  });
   for (let step = 0; step < segments; step++) {
     const progress = step / segments;
     const center = path.getPointAt(progress);
@@ -40,23 +50,24 @@ function ribbonGeometry() {
     center.toArray(route, 4*step);
     along.toArray(route, 4*(segments+step));
     around.toArray(route, 4*(2*segments+step));
+    const next = (step + 1) % segments;
     for (let side = 0; side < sides; side++) {
-      const angle = 2 * Math.PI * side / sides;
-      const cross = softSquare(Math.cos(angle));
-      const point = center.clone().addScaledVector(along, .65 * cross)
-        .addScaledVector(around, .30 * softSquare(Math.sin(angle)));
-      vertices.push(...point.toArray());
-      texture.push(cross, Math.sin(angle));
-      const next = (step + 1) % segments, right = (side + 1) % sides;
+      const {u, v, height} = profile[side];
+      const right = (side + 1) % sides;
       const a = step * sides + side, b = step * sides + right;
       const c = next * sides + right, d = next * sides + side;
-      indices.push(a, b, d, b, c, d);
+      point.copy(center).addScaledVector(along, .65 * u).addScaledVector(around, height).toArray(vertices, 3*a);
+      texture[2*a] = u;
+      texture[2*a + 1] = v;
+      const offset = a * 6;
+      indices[offset] = a; indices[offset+1] = b; indices[offset+2] = d;
+      indices[offset+3] = b; indices[offset+4] = c; indices[offset+5] = d;
     }
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(texture, 2));
-  geometry.setIndex(indices);
+  geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(texture, 2));
+  geometry.setIndex(new THREE.BufferAttribute(indices, 1));
   geometry.computeVertexNormals();
   geometry.computeBoundingBox();
   const origin = geometry.boundingBox.getCenter(new THREE.Vector3());
@@ -75,14 +86,16 @@ function ribbonGeometry() {
 // This keeps particles attached through drags, without streaming new positions every frame.
 function particleStream(track, daylight) {
   const geometry = new THREE.BufferGeometry();
-  const seeds = [];
   const count = 7200;
+  const seeds = new Float32Array(count * 3);
   const random = () => THREE.MathUtils.seededRandom();
   THREE.MathUtils.seededRandom(47);
   for (let i = 0; i < count; i++) {
-    seeds.push((i * .618033989) % 1, random(), random());
+    seeds[3*i] = (i * .618033989) % 1;
+    seeds[3*i + 1] = random();
+    seeds[3*i + 2] = random();
   }
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(seeds, 3));
+  geometry.setAttribute('position', new THREE.BufferAttribute(seeds, 3));
   const material = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -294,52 +307,5 @@ const viewport = document.createElement('canvas');
 const context = viewport.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'low-power'});
 if (context) relight = initScene(new THREE.WebGLRenderer({canvas: viewport, context, alpha:true, antialias:true}));
 
-// Render the three model signatures at display resolution, only on size or theme changes.
-function drawSignature(canvas) {
-  const width = canvas.clientWidth, height = canvas.clientHeight;
-  const ratio = Math.min(devicePixelRatio, 2.5);
-  canvas.width = Math.round(width*ratio);
-  canvas.height = Math.round(height*ratio);
-  const ctx = canvas.getContext('2d');
-  const scale = Math.min(width / 320, height / 162) * ratio;
-  ctx.setTransform(scale, 0, 0, scale, canvas.width/2, canvas.height/2);
-  const form = canvas.dataset.form;
-  const palette = isLight() ? {
-    reasoning: ['#21315f','#287af0','#20aeb7'], vision: ['#813051','#f06132','#e99540'], document: ['#134e61','#18aaa0','#187ab5']
-  } : {
-    reasoning: ['#4b71ff','#b4f3ff','#65bfff'], vision: ['#bc6eec','#ffb788','#ff795b'], document: ['#2882e3','#a7ffed','#36d4cf']
-  };
-  const tint = ctx.createLinearGradient(-116,-28,116,28);
-  palette[form].forEach((color,index) => tint.addColorStop(index/2,color));
-  ctx.strokeStyle = tint;
-  ctx.lineWidth = 1.15;
-  for(let line = 0; line < 44; line++) {
-    const phase = line / 43;
-    ctx.globalAlpha = .35 + .58*Math.sin(phase*Math.PI);
-    ctx.beginPath();
-    if (form === 'vision') {
-      ctx.ellipse(0,0,99-42*phase,29+10*phase,1.6*phase-.8,0,Math.PI*2);
-    } else if (form === 'reasoning') {
-      for (let i = 0; i <= 160; i++) {
-        const t = i / 160;
-        const wave = Math.sin(Math.PI*t) ** .82;
-        ctx.lineTo((t-.5)*296, (62*Math.sin(6.4*t + 2.88*phase) - 14*Math.sin(10*t))*wave + (phase-.5)*21);
-      }
-    } else {
-      const y = 101*(phase-.5);
-      const x = 37*(phase-.5);
-      ctx.moveTo(x-114,y+5);
-      ctx.bezierCurveTo(x-34,y+71-111*phase,x+18,y-94+95*phase,x+114,y-8);
-    }
-    ctx.stroke();
-  }
-}
-const signatures = document.querySelectorAll('.model-art');
-const sizes = new ResizeObserver(entries => entries.forEach(entry => drawSignature(entry.target)));
-signatures.forEach(canvas => sizes.observe(canvas));
-function repaint() {
-  relight?.();
-  signatures.forEach(drawSignature);
-}
-dark.addEventListener('change', repaint);
-new MutationObserver(repaint).observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
+dark.addEventListener('change', () => relight?.());
+new MutationObserver(() => relight?.()).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
