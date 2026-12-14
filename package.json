@@ -1,0 +1,11 @@
+{
+  "name": "yiwei-ma-homepage",
+  "private": true,
+  "scripts": {
+    "build:hero": "node assets/build-hero.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "three": "0.184.0"
+  }
+}

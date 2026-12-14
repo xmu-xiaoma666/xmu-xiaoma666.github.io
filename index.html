@@ -1,43 +1,107 @@
 <!DOCTYPE html>
-<!-- saved from url=(0055)https://www.starlg.cn/TianliangZhang/TianliangZhang.htm -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta content="IE=5.0000" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Yiwei Ma&#39;s home page">
-  
-  <link href="./imgs/tlzdoc.css" rel="stylesheet" type="text/css">
-  <title>Yiwei Ma's Homepage--马祎炜的个人主页</title>
-  <meta name="GENERATOR" content="MSHTML 11.00.10570.1001">
+<html lang="en" data-theme="dark"><head>
+  <meta charset="utf-8">
+  <meta name="description" content="Yiwei Ma (马祎炜), algorithm researcher at Xiaohongshu dots. Open multimodal models, publications and research projects.">
+  <title>Yiwei Ma | 马祎炜</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      const theme = localStorage.getItem('site_theme');
+      if (theme === 'auto') delete document.documentElement.dataset.theme;
+      else if (theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link href="./imgs/site.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="./imgs/publication-search.css">
+  <noscript><style>.lang-toggle, .appearance, .model-art { display: none !important }</style></noscript>
+  <script defer src="./imgs/publication-search.js"></script>
+  <script defer src="./imgs/hero-scene.bundle.js"></script>
 </head>
 
 
-<body data-lang="zh">
-  <div class="lang-toggle">
+<body data-lang="en" id="top">
+  <a class="skip-link" href="#highlights"><span class="lang-en">Skip to models</span><span class="lang-zh">跳至模型</span></a>
+  <header class="masthead">
+    <div class="nav-inner">
+    <a class="wordmark" href="#top">Yiwei Ma</a>
+    <nav aria-label="Sections">
+      <a href="#highlights"><span class="lang-zh">模型</span><span class="lang-en">Models</span></a>
+      <a class="nav-about" href="#biography"><span class="lang-zh">关于我</span><span class="lang-en">About</span></a>
+      <a href="#publications"><span class="lang-zh">论文</span><span class="lang-en">Papers</span></a>
+      <details class="section-menu" name="nav-menu"><summary><span class="lang-zh">更多</span><span class="lang-en">More</span></summary>
+        <div><a href="#biography"><span class="lang-zh">个人简介</span><span class="lang-en">Biography</span></a>
+          <a href="#education"><span class="lang-zh">教育经历</span><span class="lang-en">Education</span></a>
+          <a href="#industry"><span class="lang-zh">工业项目</span><span class="lang-en">Industry</span></a>
+          <a href="#news"><span class="lang-zh">最新动态</span><span class="lang-en">News</span></a>
+          <a href="#projects"><span class="lang-zh">代表项目</span><span class="lang-en">Projects</span></a>
+          <a href="#patent"><span class="lang-zh">发明专利</span><span class="lang-en">Patents</span></a>
+          <a href="#awards"><span class="lang-zh">主要奖项</span><span class="lang-en">Awards</span></a>
+          <a href="#activities"><span class="lang-zh">学术活动</span><span class="lang-en">Activities</span></a>
+          <a href="#contact"><span class="lang-zh">联系我</span><span class="lang-en">Contact</span></a></div>
+      </details>
+    </nav>
+    <div class="lang-toggle">
     <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
     <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
-  </div>
+    </div>
+    <details class="appearance" name="nav-menu">
+      <summary><img src="./imgs/icons/moon.svg" width="18" height="18" alt=""><span class="sr-only"><span class="lang-zh">外观</span><span class="lang-en">Appearance</span></span></summary>
+      <div>
+        <button type="button" data-mode="auto"><img src="./imgs/icons/monitor.svg" alt=""><span class="lang-en">System</span><span class="lang-zh">跟随系统</span></button>
+        <button type="button" data-mode="light"><img src="./imgs/icons/sun.svg" alt=""><span class="lang-en">Light</span><span class="lang-zh">浅色</span></button>
+        <button type="button" data-mode="dark"><img src="./imgs/icons/moon.svg" alt=""><span class="lang-en">Dark</span><span class="lang-zh">深色</span></button>
+      </div>
+    </details>
+    </div>
+  </header>
+  <main>
+  <section class="hero" aria-labelledby="toptitle">
+    <div class="hero-scene" aria-hidden="true">
+      <img src="./imgs/optical-flow.png" alt="" width="1774" height="887" fetchpriority="high">
+    </div>
+    <div class="hero-info">
+      <p class="hero-role"><span class="lang-en">Algorithm Researcher</span><span class="lang-zh">算法研究员</span><span aria-hidden="true"> · </span><a href="https://studio.dots.ai/?aggregation_id=2"><span class="lang-en">Xiaohongshu dots</span><span class="lang-zh">小红书 dots</span></a></p>
+      <h1 id="toptitle"><span class="lang-zh">马祎炜</span><span class="lang-en">Yiwei Ma</span></h1>
+      <p class="hero-tagline"><span class="lang-zh">多模态大语言模型<br>与智能体文生图模型</span><span class="lang-en">Multimodal LLMs and<br>agentic text-to-image models.</span></p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">查看论文</span></a>
+        <a class="text-action" href="#biography"><span class="lang-en">About me</span><span class="lang-zh">关于我</span><i class="chevron" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="scene-toolbar">
+      <button id="particles-toggle" class="icon-button" type="button" aria-pressed="true" aria-label="Particles" title="Particles" hidden><img src="./imgs/icons/sparkles.svg" alt="" width="17" height="17"></button>
+      <button id="motion-toggle" class="icon-button" type="button" aria-pressed="true" aria-label="Pause animation" title="Pause animation" hidden><img class="pause-icon" src="./imgs/icons/pause.svg" alt="" width="16" height="16"><img class="play-icon" src="./imgs/icons/play.svg" alt="" width="16" height="16"></button>
+    </div>
+  </section>
 
-  <div class="hero">
-    <img class="hero-photo" src="./imgs/MYW26.jpg" alt="Yiwei Ma">
-    <div id="toptitle" class="hero-info">
-      <h1>Yiwei Ma &nbsp; 马祎炜<a name="top"></a></h1>
-      <h3><span class="lang-en">Algorithm Researcher @ <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a>, Xiaohongshu</span><span class="lang-zh">算法研究员 @ 小红书 <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a></span></h3>
-      <p class="hero-tagline"><span class="lang-en">Research focus:</span><span class="lang-zh">研究方向：</span>&nbsp;<span class="focus-tag"><span class="lang-en">Multimodal Large Language Models</span><span class="lang-zh">多模态大语言模型</span></span><span class="focus-tag"><span class="lang-en">Agentic Text-to-Image Model</span><span class="lang-zh">智能体文生图模型</span></span></p>
-      <div class="hero-stats">
-        <span class="hero-stat"><b>27</b>&nbsp;<span class="lang-en">Papers</span><span class="lang-zh">论文</span></span>
-        <span class="hero-stat"><b>1.6k+</b>&nbsp;<span class="lang-en">Citations</span><span class="lang-zh">引用</span></span>
-        <span class="hero-stat"><b>12.2k+</b>&nbsp;GitHub Stars</span>
+  <section class="research-picks" id="highlights" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="models-title"><span class="lang-zh">开源模型</span><span class="lang-en">Open models</span></h2>
+        <a class="section-action" href="#industry"><span class="lang-zh">项目详情</span><span class="lang-en">Project details</span><i class="chevron" aria-hidden="true"></i></a>
       </div>
-      <div class="hero-honors">
-        <span class="honor-chip"><b>3×</b>&nbsp;<span class="lang-zh">国家奖学金</span><span class="lang-en">National Scholarship</span></span>
-        <span class="honor-chip"><b>9×</b>&nbsp;<span class="lang-zh">顶尖人才计划 Offer</span><span class="lang-en">Top-Talent Offers</span></span>
-        <span class="honor-chip"><b>1×</b>&nbsp;<span class="lang-zh">国自然青基</span><span class="lang-en">NSFC Youth (青基)</span></span>
-        <span class="honor-chip"><b>1×</b>&nbsp;<span class="lang-zh">中国科协青托</span><span class="lang-en">CAST Young Elite (青托)</span></span>
+      <div class="pick-grid">
+        <a class="model-pick model-note" href="https://studio.dots.ai/dots/dots3-en.html">
+          <canvas class="model-art" data-form="reasoning" aria-hidden="true"></canvas>
+          <div><h3>dots3-note-prev</h3><small><span class="lang-zh">多模态推理</span><span class="lang-en">Multimodal reasoning</span></small></div>
+        </a>
+        <a class="model-pick model-vision" href="https://github.com/studio-dots-ai/dots.vlm1/blob/main/assets/blog.md">
+          <canvas class="model-art" data-form="vision" aria-hidden="true"></canvas>
+          <div><h3>dots.vlm1.inst</h3><small><span class="lang-zh">视觉语言理解</span><span class="lang-en">Vision-language understanding</span></small></div>
+        </a>
+        <a class="model-pick model-document" href="https://github.com/studio-dots-ai/dots.mocr">
+          <canvas class="model-art" data-form="document" aria-hidden="true"></canvas>
+          <div><h3>dots.mocr</h3><small><span class="lang-zh">多语言文档解析</span><span class="lang-en">Multilingual document parsing</span></small></div>
+        </a>
       </div>
+    </div>
+  </section>
+
+  <div id="layout-content" class="wrap">
+  <section class="profile chapter" id="biography" aria-labelledby="about-title">
+    <img src="./imgs/MYW26.webp" class="bio-portrait" alt="Yiwei Ma" loading="lazy" width="800" height="533">
+    <h2 id="about-title"><span class="lang-en">About me</span><span class="lang-zh">关于我</span></h2>
+    <div class="contact-strip" id="contact">
       <div class="contact-links">
         <a href="https://github.com/xmu-xiaoma666" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.05.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.61-.01 2.91-.01 3.3 0 .32.21.7.82.58A12 12 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>GitHub</a>
         <a href="https://scholar.google.com.tw/citations?view_op=list_works&hl=zh-CN&user=KIDY5pUAAAAJ&gmla=AJsN-F4drnWeD3U5c9Th0ilgoeYuA0ovsr6N0yHUPVd_p2nM8vLRZVhrULm2rX70XnaGQ87xDo_CVYZKyWNmA3-TorzrKBZY84fX0tg-Q3v68HIvYA3y-GY_fzt515GksJC0TgSvPyxK" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zm0 13.5L4 11v3.5l8 4.37 8-4.37V11l-8 4.5z"/></svg>Google Scholar</a>
@@ -45,22 +109,19 @@
         <a href="https://dblp.org/pid/184/9558.html" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139zM18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg>DBLP</a>
         <a href="https://orcid.org/0000-0002-8744-3423" target="_blank"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zM142.05 360.8h-29.42V189.34h29.42V360.8zm-14.71-194.34a17.71 17.71 0 1 1 17.71-17.7 17.65 17.65 0 0 1-17.71 17.7zM291 360.8h-58.32V189.34h58.32c40.6 0 87.71 21.32 87.71 85.74 0 64.42-47.11 85.72-87.71 85.72z"/></svg>ORCID</a>
       </div>
-      <div class="contact-email">✉ mayiwei1998@163.com &nbsp;|&nbsp; mayiwei1998.xmu@gmail.com</div>
+      <div class="contact-email"><a href="mailto:mayiwei1998@163.com">mayiwei1998@163.com</a><a href="mailto:mayiwei1998.xmu@gmail.com">mayiwei1998.xmu@gmail.com</a></div>
     </div>
-  </div>
-
-  <div id="layout-content" style="margin-top: 25px;">
-
-
-<h4>
-  <span class="lang-en">[<a style=" color:#9D849A;" href="#biography">Biography</a>] [<a style=" color:#9D849A;" href="#education">Education</a>] [<a style=" color:#9D849A;" href="#industry">Industry</a>] [<a style=" color:#9D849A;" href="#news">Latest News</a>] [<a style=" color:#9D849A;" href="#publications">Publications</a>] [<a style=" color:#9D849A;" href="#projects">Projects</a>] [<a style=" color:#9D849A;" href="#awards">Major Awards</a>] [<a style=" color:#9D849A;" href="#patent">Patent</a>] [<a style=" color:#9D849A;" href="#activities">Professional Activities</a>]</span>
-  <span class="lang-zh">[<a style=" color:#9D849A;" href="#biography">个人简介</a>] [<a style=" color:#9D849A;" href="#education">教育经历</a>] [<a style=" color:#9D849A;" href="#industry">工业项目</a>] [<a style=" color:#9D849A;" href="#news">最新动态</a>] [<a style=" color:#9D849A;" href="#publications">论文成果</a>] [<a style=" color:#9D849A;" href="#projects">代表项目</a>] [<a style=" color:#9D849A;" href="#awards">主要奖项</a>] [<a style=" color:#9D849A;" href="#patent">发明专利</a>] [<a style=" color:#9D849A;" href="#activities">学术活动</a>]</span>
-</h4>
-
-<h2><span class="lang-en">Biography</span><span class="lang-zh">个人简介</span><a name="biography"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-  <p class="lang-en" style="text-indent:2em;">I am an Algorithm Researcher at the <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> team of Xiaohongshu (RED), specializing in <b>Multimodal Large Language Models (MLLMs)</b> and <b>Agentic Text-to-Image Models</b>. I received my Ph.D. from the <a href="https://cogsci.xmu.edu.cn/" target="_blank">Department of Artificial Intelligence</a>, <a href="https://informatics.xmu.edu.cn/" target="_blank">School of Informatics</a>, <a href="https://en.xmu.edu.cn/" target="_blank">Xiamen University</a>, advised by <a href="https://scholar.google.com/citations?user=lRSD7PQAAAAJ&hl=en" target="_blank">Prof. Rongrong Ji</a> and <a href="https://scholar.google.com/citations?user=KPMK3B4AAAAJ&hl=en" target="_blank">Prof. Xiaoshuai Sun</a>. I have published 27 papers in top-tier CCF-A/B conferences and journals (17 as first/co-first author, 3 Orals), with 1.6k+ Google Scholar citations. I serve as an Area Chair for ACM MM 2025 Workshop and as a reviewer for CVPR, NeurIPS, ICLR, ICCV, IEEE TPAMI and other venues. Feel free to reach out to me via email. I am also the core developer of the open-source <a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">External-Attention-pytorch</a> project (12.2k+ GitHub stars). In 2026, I received offers for the flagship top-talent programs of several leading tech companies:</p>
-  <p class="lang-zh" style="text-indent:2em;">我是小红书（RED）<a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> 团队的算法研究员，研究方向为<b>多模态大语言模型（MLLMs）</b>与<b>智能体文生图模型</b>。我于<a href="https://en.xmu.edu.cn/" target="_blank">厦门大学</a><a href="https://informatics.xmu.edu.cn/" target="_blank">信息学院</a><a href="https://cogsci.xmu.edu.cn/" target="_blank">人工智能系</a>获得博士学位，师从<a href="https://scholar.google.com/citations?user=lRSD7PQAAAAJ&hl=en" target="_blank">纪荣嵘教授</a>与<a href="https://scholar.google.com/citations?user=KPMK3B4AAAAJ&hl=en" target="_blank">孙晓帅教授</a>。已在 CCF-A/B 类顶级会议与期刊发表论文 27 篇（其中一作/共一 17 篇，3 篇 Oral），谷歌学术引用 1.6k+ 次。担任 ACM MM 2025 Workshop 领域主席，以及 CVPR、NeurIPS、ICLR、ICCV、IEEE TPAMI 等多个会议与期刊的审稿人。欢迎通过邮箱与我联系。同时是开源项目 <a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">External-Attention-pytorch</a> 的核心开发者（GitHub 12.2k+ stars）。于 2026 年获得多家头部科技公司顶尖人才计划录用 offer：</p>
-
+    <p class="lang-en">I’m an Algorithm Researcher on the <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> team at Xiaohongshu (RED). I work on <b>multimodal large language models</b> and <b>agentic text-to-image models</b>. I earned my Ph.D. in the <a href="https://cogsci.xmu.edu.cn/" target="_blank">Department of Artificial Intelligence</a>, <a href="https://informatics.xmu.edu.cn/" target="_blank">School of Informatics</a>, <a href="https://en.xmu.edu.cn/" target="_blank">Xiamen University</a>, advised by <a href="https://scholar.google.com/citations?user=lRSD7PQAAAAJ&hl=en" target="_blank">Prof. Rongrong Ji</a> and <a href="https://scholar.google.com/citations?user=KPMK3B4AAAAJ&hl=en" target="_blank">Prof. Xiaoshuai Sun</a>. I’m a core developer of <a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">External-Attention-pytorch</a>. I served as an Area Chair for an ACM MM 2025 workshop and review for CVPR, NeurIPS, ICLR, ICCV and IEEE TPAMI. Feel free to reach out by <a href="mailto:mayiwei1998.xmu@gmail.com">email</a>.</p>
+    <p class="lang-zh">我是小红书（RED）<a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> 团队的算法研究员，研究方向是<b>多模态大语言模型</b>与<b>智能体文生图模型</b>。我在<a href="https://en.xmu.edu.cn/" target="_blank">厦门大学</a><a href="https://informatics.xmu.edu.cn/" target="_blank">信息学院</a><a href="https://cogsci.xmu.edu.cn/" target="_blank">人工智能系</a>获得博士学位，师从<a href="https://scholar.google.com/citations?user=lRSD7PQAAAAJ&hl=en" target="_blank">纪荣嵘教授</a>与<a href="https://scholar.google.com/citations?user=KPMK3B4AAAAJ&hl=en" target="_blank">孙晓帅教授</a>。我是开源项目 <a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">External-Attention-pytorch</a> 的核心开发者，曾任 ACM MM 2025 Workshop 领域主席，并为 CVPR、NeurIPS、ICLR、ICCV 和 IEEE TPAMI 等会议与期刊审稿。欢迎通过<a href="mailto:mayiwei1998.xmu@gmail.com">邮件</a>与我联系。</p>
+    <div class="metrics">
+      <a href="#publications"><strong>27</strong><span class="lang-en">CCF-A/B papers</span><span class="lang-zh">CCF-A/B 论文</span></a>
+      <a href="#publications"><strong>17</strong><span class="lang-en">First or co-first author</span><span class="lang-zh">一作或共同一作</span></a>
+      <a href="#publications"><strong>3</strong><span class="lang-en">Oral presentations</span><span class="lang-zh">口头报告</span></a>
+      <a href="https://scholar.google.com/citations?user=KIDY5pUAAAAJ"><strong>1.6k+</strong><span class="lang-en">Scholar citations</span><span class="lang-zh">谷歌学术引用</span></a>
+      <a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch"><strong>12.2k+</strong><span class="lang-en">GitHub stars</span><span class="lang-zh">GitHub 星标</span></a>
+    </div>
+    <details class="offers">
+      <summary><span class="lang-en">9 top-talent program offers in 2026</span><span class="lang-zh">2026 年获得 9 项顶尖人才计划录用邀请</span></summary>
 <div class="offer-logos">
   <a class="offer-badge" href="https://job.xiaohongshu.com/campus/redstar" target="_blank" rel="noopener"><img src="./imgs/logos/xiaohongshu.svg" alt="Xiaohongshu"><b><span class="lang-zh">小红书</span><span class="lang-en">Xiaohongshu</span></b> <span class="prog">Red Star</span></a>
   <a class="offer-badge" href="https://join.qq.com/qingyun.html" target="_blank" rel="noopener"><img src="./imgs/logos/hunyuan.svg" alt="Tencent Hunyuan"><b><span class="lang-zh">腾讯</span><span class="lang-en">Tencent</span></b> <span class="prog"><span class="lang-zh">青云</span><span class="lang-en">Qingyun</span></span></a>
@@ -72,63 +133,73 @@
   <a class="offer-badge" href="https://hr.xiaomi.com/toptalent" target="_blank" rel="noopener"><img src="./imgs/logos/xiaomi.svg" alt="Xiaomi"><b><span class="lang-zh">小米</span><span class="lang-en">Xiaomi</span></b> <span class="prog"><span class="lang-zh">顶尖人才</span><span class="lang-en">Top Talent</span></span></a>
   <a class="offer-badge" href="https://campus.jd.com/#/talentProject" target="_blank" rel="noopener"><span class="txt-logo" style="color:#E1251B">JD</span><b><span class="lang-zh">京东</span></b> <span class="prog">TGT</span></a>
 </div>
+    </details>
+  </section>
 
-<h2><span class="lang-en">Education</span><span class="lang-zh">教育经历</span><a name="education"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-<ul>
-  <li class="lang-en"> 07/2026 -- Now: Algorithm Researcher, <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> team, <a href="https://www.xiaohongshu.com/" target="_blank">Xiaohongshu (RED)</a>, Hangzhou, China</li>
-  <li class="lang-zh"> 2026.07 -- 至今：算法研究员，<a href="https://www.xiaohongshu.com/" target="_blank">小红书（RED）</a><a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> 团队，杭州</li>
-  <li class="lang-en"> 06/2025 -- 02/2026: RedStar Intern, HI Lab, <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots.vlm</a> team, <a href="https://www.xiaohongshu.com/" target="_blank">Xiaohongshu (RED)</a>, Shanghai, China</li>
-  <li class="lang-zh"> 2025.06 -- 2026.02：<a href="https://www.xiaohongshu.com/" target="_blank">小红书</a> RedStar 实习生，HI Lab <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots.vlm</a> 团队，上海</li>
-  <li class="lang-en"> 02/2025 -- 06/2025: T-Star Intern, <a href="https://www.alibabagroup.com/en-US" target="_blank">Alibaba Taotian Group</a>, Hangzhou, China </li>
-  <li class="lang-zh"> 2025.02 -- 2025.06：T-Star 实习生，<a href="https://www.alibabagroup.com/zh-Hans" target="_blank">阿里巴巴淘天集团</a>，杭州</li>
-  <li class="lang-en"> 02/2024 -- 10/2024: Research Intern, AGI Group, <a href="https://inf.sg/" target="_blank">INF Tech</a>, Hangzhou, China</li>
-  <li class="lang-zh"> 2024.02 -- 2024.10：研究型实习，<a href="https://inf.sg/" target="_blank">INF Tech（无限光年）</a> AGI 组，杭州</li>
-  <li class="lang-en"> 12/2021 -- 05/2022: Research Intern, <a href="https://github.com/X-PLUG" target="_blank">mPLUG team</a>, <a href="https://damo.alibaba.com/labs/?goto=1" target="_blank">Alibaba DAMO Academy</a>, Hangzhou, China </li>
-  <li class="lang-zh"> 2021.12 -- 2022.05：研究型实习，<a href="https://github.com/X-PLUG" target="_blank">mPLUG 团队</a>，<a href="https://damo.alibaba.com/labs/?goto=1" target="_blank">阿里巴巴达摩院</a>，杭州</li>
-  <li class="lang-en"> 09/2020 -- 06/2026: Combined M.S.-Ph.D. Program in Intelligence Science and Technology, <a href="https://en.xmu.edu.cn/" target="_blank">Xiamen University</a>, Xiamen, China</li>
-  <li class="lang-zh"> 2020.09 -- 2026.06：智能科学与技术 硕博连读，<a href="https://en.xmu.edu.cn/" target="_blank">厦门大学</a>，厦门</li>
+<section class="chapter split">
+<h2 id="education"><span class="lang-en">Education</span><span class="lang-zh">教育经历</span></h2>
+<ul class="timeline">
+  <li class="lang-en"><span class="period">07/2026 &ndash; Now</span><span>Algorithm Researcher, <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> team, <a href="https://www.xiaohongshu.com/" target="_blank">Xiaohongshu (RED)</a>, Hangzhou, China</span></li>
+  <li class="lang-zh"><span class="period">2026.07 至今</span><span>算法研究员，<a href="https://www.xiaohongshu.com/" target="_blank">小红书（RED）</a><a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots</a> 团队，杭州</span></li>
+  <li class="lang-en"><span class="period">06/2025 &ndash; 02/2026</span><span>RedStar Intern, HI Lab, <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots.vlm</a> team, <a href="https://www.xiaohongshu.com/" target="_blank">Xiaohongshu (RED)</a>, Shanghai, China</span></li>
+  <li class="lang-zh"><span class="period">2025.06 &ndash; 2026.02</span><span><a href="https://www.xiaohongshu.com/" target="_blank">小红书</a> RedStar 实习生，HI Lab <a href="https://studio.dots.ai/?aggregation_id=2" target="_blank">dots.vlm</a> 团队，上海</span></li>
+  <li class="lang-en"><span class="period">02/2025 &ndash; 06/2025</span><span>T-Star Intern, <a href="https://www.alibabagroup.com/en-US" target="_blank">Alibaba Taotian Group</a>, Hangzhou, China</span></li>
+  <li class="lang-zh"><span class="period">2025.02 &ndash; 2025.06</span><span>T-Star 实习生，<a href="https://www.alibabagroup.com/zh-Hans" target="_blank">阿里巴巴淘天集团</a>，杭州</span></li>
+  <li class="lang-en"><span class="period">02/2024 &ndash; 10/2024</span><span>Research Intern, AGI Group, <a href="https://inf.sg/" target="_blank">INF Tech</a>, Hangzhou, China</span></li>
+  <li class="lang-zh"><span class="period">2024.02 &ndash; 2024.10</span><span>研究型实习，<a href="https://inf.sg/" target="_blank">INF Tech（无限光年）</a> AGI 组，杭州</span></li>
+  <li class="lang-en"><span class="period">12/2021 &ndash; 05/2022</span><span>Research Intern, <a href="https://github.com/X-PLUG" target="_blank">mPLUG team</a>, <a href="https://damo.alibaba.com/labs/?goto=1" target="_blank">Alibaba DAMO Academy</a>, Hangzhou, China</span></li>
+  <li class="lang-zh"><span class="period">2021.12 &ndash; 2022.05</span><span>研究型实习，<a href="https://github.com/X-PLUG" target="_blank">mPLUG 团队</a>，<a href="https://damo.alibaba.com/labs/?goto=1" target="_blank">阿里巴巴达摩院</a>，杭州</span></li>
+  <li class="lang-en"><span class="period">09/2020 &ndash; 06/2026</span><span>Combined M.S.-Ph.D. Program in Intelligence Science and Technology, <a href="https://en.xmu.edu.cn/" target="_blank">Xiamen University</a>, Xiamen, China</span></li>
+  <li class="lang-zh"><span class="period">2020.09 &ndash; 2026.06</span><span>智能科学与技术 硕博连读，<a href="https://en.xmu.edu.cn/" target="_blank">厦门大学</a>，厦门</span></li>
   <!-- <li> 09/2018 -- 06/2021: M.S. in Computer Technology, <a href="https://en.xmu.edu.cn/" target="_blank">Xiamen University</a>, Xiamen, China </li>   -->
   <!-- <li> 09/2016 -- 06/2020: B.S. in Digital Media Technology, <a href="https://english.zstu.edu.cn/" target="_blank">Zhejiang Sci-Tech University</a>, Hangzhou, China </li> -->
 </ul>
 
-<h2><span class="lang-en">Industry</span><span class="lang-zh">工业项目</span><a name="industry"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-<h3></h3>
-<table class="pub_table">
+</section>
 
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/dots3_note_prev.png" class="papericon"></td>
-    <td class="pub_td2">
-      <b>dots3-note-prev</b>&nbsp;<font color="#e63462"><i><b>(Xiaohongshu · dots)</b></i></font>
-      <br>Preview multimodal MoE model from the dots3 family, released on Hugging Face.<br>
-      [<a href="https://huggingface.co/dots-studio/dots3-note-prev" target="_blank">Hugging Face</a>]
-      [<a href="https://github.com/studio-dots-ai/dots3-note-prev" target="_blank">GitHub</a>]
-      [<a href="https://studio.dots.ai/dots/dots3-en.html" target="_blank">Project Page</a>]
-    </td>
-  </tr>
-
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/dots_vlm1.png" class="papericon"></td>
-    <td class="pub_td2">
-      <b>dots.vlm1.inst</b>&nbsp;<font color="#e63462"><i><b>(Xiaohongshu · dots)</b></i></font>
-      <br>Instruction-tuned multimodal large language model from the dots series, released on Hugging Face.<br>
-      [<a href="https://huggingface.co/rednote-hilab/dots.vlm1.inst" target="_blank">Hugging Face</a>]
-      [<a href="https://github.com/studio-dots-ai/dots.vlm1/blob/main/assets/blog.md" target="_blank">GitHub</a>]
-    </td>
-  </tr>
-
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/dots_ocr.png" class="papericon"></td>
-    <td class="pub_td2">
-      <b>dots.mocr</b>&nbsp;<font color="#e63462"><i><b>(Xiaohongshu · dots)</b></i></font>
-      <br>Multilingual document layout parsing and OCR model from the dots series, released on Hugging Face.<br>
-      [<a href="https://huggingface.co/rednote-hilab/dots.mocr" target="_blank">Hugging Face</a>]
-      [<a href="https://github.com/studio-dots-ai/dots.mocr" target="_blank">GitHub</a>]
-      [<a href="https://arxiv.org/abs/2603.13032" target="_blank">arXiv</a>]
-    </td>
-  </tr>
-</table>
-
-<h2><span class="lang-en">Latest News</span><span class="lang-zh">最新动态</span><a name="news"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
+<section class="chapter industry" aria-labelledby="industry">
+  <div class="section-heading">
+    <h2 id="industry"><span class="lang-en">Industry</span><span class="lang-zh">工业项目</span></h2>
+    <a class="section-action" href="https://studio.dots.ai/?aggregation_id=2">Xiaohongshu · dots<i class="external" aria-hidden="true"></i></a>
+  </div>
+  <div class="model-showcase">
+    <details open name="model">
+      <summary>dots3-note-prev</summary>
+      <p class="lang-en">A preview of the dots3 multimodal mixture-of-experts model for reasoning, coding and research.</p>
+      <p class="lang-zh">dots3 系列的多模态混合专家模型预览版，面向推理、编程和深度研究。</p>
+      <div class="resources">
+        <a href="https://huggingface.co/dots-studio/dots3-note-prev" target="_blank">Hugging Face</a>
+        <a href="https://github.com/studio-dots-ai/dots3-note-prev" target="_blank">GitHub</a>
+        <a href="https://studio.dots.ai/dots/dots3-en.html" target="_blank"><span class="lang-en">Project page</span><span class="lang-zh">项目主页</span></a>
+      </div>
+      <a class="figure" href="./imgs/dots3_note_prev.png" target="_blank" rel="noopener"><img loading="lazy" src="./imgs/dots3_note_prev.webp" alt="dots3-note-prev benchmark results" width="800" height="415"></a>
+    </details>
+    <details name="model">
+      <summary>dots.vlm1.inst</summary>
+      <p class="lang-en">An instruction-tuned multimodal language model that answers questions about images.</p>
+      <p class="lang-zh">经过指令微调的多模态大语言模型，能够根据图像理解和回答问题。</p>
+      <div class="resources">
+        <a href="https://huggingface.co/rednote-hilab/dots.vlm1.inst" target="_blank">Hugging Face</a>
+        <a href="https://github.com/studio-dots-ai/dots.vlm1/blob/main/assets/blog.md" target="_blank">GitHub</a>
+      </div>
+      <a class="figure" href="./imgs/dots_vlm1.png" target="_blank" rel="noopener"><img loading="lazy" src="./imgs/dots_vlm1.webp" width="800" height="414" alt="dots.vlm1 · rednote hilab"></a>
+    </details>
+    <details name="model">
+      <summary>dots.mocr</summary>
+      <p class="lang-en">A multilingual OCR model that reads text and reconstructs the layout of complex documents.</p>
+      <p class="lang-zh">多语言文档解析与 OCR 模型，用于识别文字并还原复杂文档的版面结构。</p>
+      <div class="resources">
+        <a href="https://huggingface.co/rednote-hilab/dots.mocr" target="_blank">Hugging Face</a>
+        <a href="https://github.com/studio-dots-ai/dots.mocr" target="_blank">GitHub</a>
+        <a href="https://arxiv.org/abs/2603.13032" target="_blank">arXiv</a>
+      </div>
+      <a class="figure" href="./imgs/dots_ocr.png" target="_blank" rel="noopener"><img loading="lazy" src="./imgs/dots_ocr.webp" width="800" height="367" alt="dots.mocr image and document parsing benchmarks"></a>
+    </details>
+  </div>
+</section>
+<section class="chapter split">
+<h2 id="news"><span class="lang-en">Latest news</span><span class="lang-zh">最新动态</span></h2>
+<div class="news-list">
 <div class="news-group">
   <span class="news-year">2026</span>
   <ul>
@@ -155,339 +226,328 @@
 </div>
 
 
-<h2><span class="lang-en">Publications</span><span class="lang-zh">论文成果</span><a name="publications"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-<h3><span class="lang-en">Journal</span><span class="lang-zh">期刊</span></h3>
-<table class="pub_table">
+</div>
+</section>
+<section class="chapter papers" aria-labelledby="publications">
+<div class="section-heading">
+<h2 id="publications"><span class="lang-en">Publications</span><span class="lang-zh">论文成果</span></h2>
+<div id="publication-tools" role="search" hidden>
+  <label class="search-field"><img alt="" width="17" height="17" src="./imgs/icons/search.svg"><input type="search" id="publication-query" autocomplete="off" aria-label="Search publications"></label>
+  <select id="publication-kind" aria-label="Publication type">
+    <option value="">All types</option>
+    <option value="journal">Journal</option>
+    <option value="conference">Conference</option>
+    <option value="preprint">Preprint</option>
+  </select>
+  <output id="publication-count" role="status" aria-live="polite"></output>
+</div>
+</div>
+<h3 data-publication-kind="journal"><span class="lang-en">Journal</span><span class="lang-zh">期刊</span></h3>
+<table class="pub_table" role="presentation">
   <tbody>
-
-    <!-- 一作 -->
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/I2EBenchPlus.jpeg" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Ke Ye, Weihuang Lin, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Tat-Seng Chua, Rongrong Ji
-        <br><b>An Extensive Benchmark for Single-Round and Multi-Round Instruction-Based Image Editing</b>
-        <br>International Journal of Computer Vision (IJCV), 2026<br>
-        [<a href="https://link.springer.com/article/10.1007/s11263-026-02849-5" target="_blank">PDF</a>]
-        [<a href="https://github.com/cocoshe/I2EBench" target="_blank">Code</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/I2EBenchPlus.jpeg" target="_blank"><img loading="lazy" decoding="async" src="./imgs/I2EBenchPlus.webp" alt="An Extensive Benchmark for Single-Round and Multi-Round Instruction-Based Image Editing"></a></td>
+      <td class="pub_td2">
+        <p class="venue">International Journal of Computer Vision (IJCV), 2026</p>
+        <h4>An Extensive Benchmark for Single-Round and Multi-Round Instruction-Based Image Editing</h4>
+        <p><b>Yiwei Ma</b>, Ke Ye, Weihuang Lin, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Tat-Seng Chua, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://link.springer.com/article/10.1007/s11263-026-02849-5" target="_blank">PDF</a>
+          <a href="https://github.com/cocoshe/I2EBench" target="_blank">Code</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/CoP.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Jiayi Ji, Zhipeng Qian, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji
-        <br><b>CoP: Chain of Perception for Referring 3D Instance Segmentation</b>
-        <br>International Journal of Computer Vision (IJCV), 2026<br>
-        [<a href="https://link.springer.com/article/10.1007/s11263-025-02699-7" target="_blank">PDF</a>]
-        [<a href="https://github.com/xmu-xiaoma666/CoP" target="_blank">Code</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/CoP.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/CoP.png" alt="CoP: Chain of Perception for Referring 3D Instance Segmentation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">International Journal of Computer Vision (IJCV), 2026</p>
+        <h4>CoP: Chain of Perception for Referring 3D Instance Segmentation</h4>
+        <p><b>Yiwei Ma</b>, Jiayi Ji, Zhipeng Qian, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://link.springer.com/article/10.1007/s11263-025-02699-7" target="_blank">PDF</a>
+          <a href="https://github.com/xmu-xiaoma666/CoP" target="_blank">Code</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/vMLLM.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Weihuang Lin, Zhibin Wang, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Chia-Wen Lin, Rongrong Ji
-        <br><b>Boosting Multi-Modal Large Language Model with Enhanced Visual Features</b>
-        <br>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026<br>
-        [<a href="https://ieeexplore.ieee.org/document/11301404/" target="_blank">PDF</a>]
-        [<a href="https://github.com/xmu-xiaoma666/vMLLM" target="_blank">Code</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/vMLLM.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/vMLLM.png" alt="Boosting Multi-Modal Large Language Model with Enhanced Visual Features"></a></td>
+      <td class="pub_td2">
+        <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026</p>
+        <h4>Boosting Multi-Modal Large Language Model with Enhanced Visual Features</h4>
+        <p><b>Yiwei Ma</b>, Weihuang Lin, Zhibin Wang, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Chia-Wen Lin, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://ieeexplore.ieee.org/document/11301404/" target="_blank">PDF</a>
+          <a href="https://github.com/xmu-xiaoma666/vMLLM" target="_blank">Code</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/DTNet.png" class="papericon"></td>
-      <td class="pub_td2">  <font color="goldenrod">Yiwei Ma</font>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Xiaopeng Hong, Yongjian Wu, Rongrong Ji
-        <br><b>Image Captioning via Dynamic Path Customization</b>
-        <br>IEEE Transactions on Neural Networks and Learning System (TNNLS), 2024<br>
-        [<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10616183" target="_blank">PDF</a>]	
-        [<a href="https://arxiv.org/pdf/2406.00334" target="_blank">ArXiv</a>]	
-        [<a href="https://github.com/xmu-xiaoma666/DTNet" target="_blank">Code</a>]	
+      <td class="pub_td1"><a class="figure" href="./imgs/DTNet.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/DTNet.png" alt="Image Captioning via Dynamic Path Customization"></a></td>
+      <td class="pub_td2">
+        <p class="venue">IEEE Transactions on Neural Networks and Learning System (TNNLS), 2024</p>
+        <h4>Image Captioning via Dynamic Path Customization</h4>
+        <p><b>Yiwei Ma</b>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Xiaopeng Hong, Yongjian Wu, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10616183" target="_blank">PDF</a>
+          <a href="https://arxiv.org/pdf/2406.00334" target="_blank">arXiv</a>
+          <a href="https://github.com/xmu-xiaoma666/DTNet" target="_blank">Code</a>
+        </div>
       </td>
-    </tr>   	 
-
+    </tr>
     <tr>
-      <td class="pub_td1"> <img src="./imgs/XDreamer.jpg" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Yijun Fan, Jiayi Ji, Haowei Wang, Xiaoshuai Sun<sup>✉</sup>, Guannan Jiang, Annan Shu, Rongrong Ji
-        <br><b>X-Dreamer: Creating High-quality 3D Content by Bridging the Domain Gap Between Text-to-2D and Text-to-3D Generation</b>
-        <br>ACM Transactions on Multimedia Computing, Communications, and Applications (ToMM), 2024
-        <br>
-      [<a href="https://dl.acm.org/doi/10.1145/3687475" target="_blank">PDF</a>]
-      [<a href="https://arxiv.org/abs/2312.00085" target="_blank">arXiv</a>]
-      [<a href="https://github.com/xmu-xiaoma666/X-Dreamer" target="_blank">Code</a>]
-      [<a href="https://xmu-xiaoma666.github.io/Projects/X-Dreamer/" target="_blank">Project Page</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/XDreamer.jpg" target="_blank"><img loading="lazy" decoding="async" src="./imgs/XDreamer.jpg" alt="X-Dreamer: Creating High-quality 3D Content by Bridging the Domain Gap Between Text-to-2D and Text-to-3D Generation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">ACM Transactions on Multimedia Computing, Communications, and Applications (ToMM), 2024</p>
+        <h4>X-Dreamer: Creating High-quality 3D Content by Bridging the Domain Gap Between Text-to-2D and Text-to-3D Generation</h4>
+        <p><b>Yiwei Ma</b>, Yijun Fan, Jiayi Ji, Haowei Wang, Xiaoshuai Sun<sup>✉</sup>, Guannan Jiang, Annan Shu, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://dl.acm.org/doi/10.1145/3687475" target="_blank">PDF</a>
+          <a href="https://arxiv.org/abs/2312.00085" target="_blank">arXiv</a>
+          <a href="https://github.com/xmu-xiaoma666/X-Dreamer" target="_blank">Code</a>
+          <a href="https://xmu-xiaoma666.github.io/Projects/X-Dreamer/" target="_blank">Project Page</a>
+        </div>
       </td>
-    </tr>    
-
+    </tr>
     <tr>
-      <td class="pub_td1"> <img src="./imgs/LSTNet.png" class="papericon"></td>
-      <td class="pub_td2">  <font color="goldenrod">Yiwei Ma</font>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Rongrong Ji
-        <br><b>Towards Local Visual Modeling for Image Captioning</b>
-        <br>Pattern Recognition (PR), 2023 <i><b><span style="color: red;"><span class="lang-en">(ESI Highly Cited Paper)</span><span class="lang-zh">（ESI 高被引论文）</span></span></b></i><br>
-        [<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320323001218" target="_blank">PDF</a>]	
-        [<a href="https://arxiv.org/abs/2302.06098" target="_blank">ArXiv</a>]	
-        [<a href="https://github.com/xmu-xiaoma666/LSTNet" target="_blank">Code</a>]	
+      <td class="pub_td1"><a class="figure" href="./imgs/LSTNet.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/LSTNet.png" alt="Towards Local Visual Modeling for Image Captioning"></a></td>
+      <td class="pub_td2">
+        <p class="venue">Pattern Recognition (PR), 2023 <em><span class="lang-en">(ESI Highly Cited Paper)</span><span class="lang-zh">（ESI 高被引论文）</span></em></p>
+        <h4>Towards Local Visual Modeling for Image Captioning</h4>
+        <p><b>Yiwei Ma</b>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320323001218" target="_blank">PDF</a>
+          <a href="https://arxiv.org/abs/2302.06098" target="_blank">arXiv</a>
+          <a href="https://github.com/xmu-xiaoma666/LSTNet" target="_blank">Code</a>
+        </div>
       </td>
-    </tr>   	 
-   
+    </tr>
     <tr>
-      <td class="pub_td1"> <img src="./imgs/SDATR.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Yongjian Wu, Feiyue Huang, Rongrong Ji
-        <br><b>Knowing what it is: Semantic-enhanced Dual Attention Transformer</b>
-        <br>IEEE Transactions on Multimedia (TMM), 2022<br>
-        [<a href="https://ieeexplore.ieee.org/document/9749944" target="_blank">PDF</a>]	 
-        [<a href="https://github.com/xmu-xiaoma666/SDATR" target="_blank">Code</a>]                    
+      <td class="pub_td1"><a class="figure" href="./imgs/SDATR.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/SDATR.png" alt="Knowing what it is: Semantic-enhanced Dual Attention Transformer"></a></td>
+      <td class="pub_td2">
+        <p class="venue">IEEE Transactions on Multimedia (TMM), 2022</p>
+        <h4>Knowing what it is: Semantic-enhanced Dual Attention Transformer</h4>
+        <p><b>Yiwei Ma</b>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Yongjian Wu, Feiyue Huang, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://ieeexplore.ieee.org/document/9749944" target="_blank">PDF</a>
+          <a href="https://github.com/xmu-xiaoma666/SDATR" target="_blank">Code</a>
+        </div>
       </td>
-    </tr>   	 
-  
-    <!-- 共一 -->
-
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/EMFM.png" class="papericon"></td>
-    <td class="pub_td2"> Jiayi Ji, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Yongjian Wu, Rongrong Ji
-      <br><b>Knowing What to Learn: A Metric-oriented Focal Mechanism for Image Captioning</b>
-      <br>IEEE Transactions on Image Processing (TIP), 2022<br>
-      [<a href="https://ieeexplore.ieee.org/document/9802801" target="_blank">PDF</a>]	
-      [<a href="https://github.com/xmu-xiaoma666/MFM" target="_blank">Code</a>]	
-    </td>
-  </tr>   	 
-
-
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/EMFM.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/EMFM.png" alt="Knowing What to Learn: A Metric-oriented Focal Mechanism for Image Captioning"></a></td>
+      <td class="pub_td2">
+        <p class="venue">IEEE Transactions on Image Processing (TIP), 2022</p>
+        <h4>Knowing What to Learn: A Metric-oriented Focal Mechanism for Image Captioning</h4>
+        <p>Jiayi Ji, <b>Yiwei Ma (co-first author)</b>, Xiaoshuai Sun<sup>✉</sup>, Yiyi Zhou, Yongjian Wu, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://ieeexplore.ieee.org/document/9802801" target="_blank">PDF</a>
+          <a href="https://github.com/xmu-xiaoma666/MFM" target="_blank">Code</a>
+        </div>
+      </td>
+    </tr>
   </tbody>
 </table>
 
-
-<h3><span class="lang-en">Conference</span><span class="lang-zh">会议</span></h3>
-<table class="pub_table">
+<h3 data-publication-kind="conference"><span class="lang-en">Conference</span><span class="lang-zh">会议</span></h3>
+<table class="pub_table" role="presentation">
   <tbody>
-
-    <!-- 一作 -->
     <tr>
-      <td class="pub_td1"> <img src="./imgs/I2EBench.jpeg" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Jiayi Ji, Ke Ye, Weihuang Lin, Zhibin Wang, Yonghan Zheng, Qiang Zhou, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji
-        <br><b>I2EBench: A Comprehensive Benchmark for Instruction-based Image Editing</b>
-        <br>Conference on Neural Information Processing Systems (NeurIPS), 2024
-        <br>
-      [<a href="https://arxiv.org/abs/2408.14180" target="_blank">arXiv</a>] 
-      [<a href="https://github.com/cocoshe/I2EBench" target="_blank">Code</a>]  
-      </td>
-    </tr>    
-
-    <tr>
-      <td class="pub_td1"> <img src="./imgs/xoscar.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Zhekai Lin, Jiayi Ji, Yijun Fan, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji 
-        <br><b>X-Oscar: A Progressive Framework for High-quality Text-guided 3D Animatable Avatar Generation</b>
-        <br>International Conference on Machine Learning (ICML), 2024
-        <br>
-      [<a href="https://arxiv.org/abs/2405.00954" target="_blank">arXiv</a>] 
-      [<a href="https://github.com/LinZhekai/X-Oscar" target="_blank">Code</a>]  
-      [<a href="https://xmu-xiaoma666.github.io/Projects/X-Oscar/" target="_blank">Project Page</a>]  
-      </td>
-    </tr>    
-
-
-    <tr>
-      <td class="pub_td1"> <img src="./imgs/XMesh.png" class="papericon"></td>
-      <td class="pub_td2"><font color="goldenrod">Yiwei Ma</font>, Xiaoqing Zhang, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji, Haowei Wang, Guannan Jiang, Weilin Zhuang, Rongrong Ji
-        <br><b>X-Mesh:Towards Fast and Accurate Text-driven 3D Stylization via Dynamic Textual Guidance</b>
-        <br>IEEE International Conference on Computer Vision (ICCV), 2023<br>
-      [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Ma_X-Mesh_Towards_Fast_and_Accurate_Text-driven_3D_Stylization_via_Dynamic_ICCV_2023_paper.html" target="_blank">PDF</a>] 
-      [<a href="https://arxiv.org/abs/2303.15764" target="_blank">arXiv</a>] 
-      [<a href="https://github.com/xmu-xiaoma666/X-Mesh" target="_blank">Code</a>]  
-      [<a href="https://xmu-xiaoma666.github.io/Projects/X-Mesh/" target="_blank">Project Page</a>]
-      </td>
-    </tr>    
-
-
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/XCLIP.png" class="papericon"></td>
-    <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Guohai Xu, Xiaoshuai Sun<sup>✉</sup>, Ming Yan, Ji Zhang, Rongrong Ji
-      <br><b>X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval</b>
-      <br>ACM International Conference on Multimedia (ACM MM), 2022  <i><b><span style="color: red;">（Cite: 500+） </span></b></i><br>
-      [<a href="https://dl.acm.org/doi/abs/10.1145/3503161.3547910" target="_blank">PDF</a>]	 
-       [<a href="https://arxiv.org/abs/2207.07285" target="_blank">arXiv</a>]
-      [<a href="https://github.com/xuguohai/X-CLIP" target="_blank">Code</a>]  
-      [<a href="https://xmu-xiaoma666.github.io/Projects/MM22_XCLIP/" target="_blank">Project Page</a>]
-    </td>
-  </tr>
-
-
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/BEAT.png" class="papericon"></td>
-    <td class="pub_td2"><font color="goldenrod">Yiwei Ma</font>, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji,  Guannan Jiang, Weilin Zhuang, Rongrong Ji
-      <br><b>Beat: Bi-directional One-to-Many Embedding Alignment for Text-based Person Retrieval</b>
-      <br>ACM International Conference on Multimedia (ACM MM), 2023<br>
-    [<a href="https://dl.acm.org/doi/10.1145/3581783.3611768" target="_blank">PDF</a>] 
-    [<a href="https://github.com/xmu-xiaoma666/Beat" target="_blank">Code</a>]  
-    [<a href="https://xmu-xiaoma666.github.io/Projects/MM23_BEAT/" target="_blank">Project Page</a>]
-    </td>
-  </tr>  
-
-
-
-    <!-- 共一 -->
-
-
-    <tr>
-      <td class="pub_td1"> <img src="./imgs/HRSeg.png" class="papericon"></td>
-      <td class="pub_td2"> Weihuang Lin, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Xiaoshuai Sun<sup>✉</sup>, Shuting He, Jiayi Ji, Liujuan Cao, Rongrong Ji
-        <br><b>HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation</b>
-        <br>ACM International Conference on Multimedia (ACM MM), 2025
-        <br>
-      [<a href="https://arxiv.org/abs/2507.12883" target="_blank">arXiv</a>]
-      [<a href="https://github.com/WeihuangLin/HRSeg" target="_blank">Code</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/I2EBench.jpeg" target="_blank"><img loading="lazy" decoding="async" src="./imgs/I2EBench.jpeg" alt="I2EBench: A Comprehensive Benchmark for Instruction-based Image Editing"></a></td>
+      <td class="pub_td2">
+        <p class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2024</p>
+        <h4>I2EBench: A Comprehensive Benchmark for Instruction-based Image Editing</h4>
+        <p><b>Yiwei Ma</b>, Jiayi Ji, Ke Ye, Weihuang Lin, Zhibin Wang, Yonghan Zheng, Qiang Zhou, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2408.14180" target="_blank">arXiv</a>
+          <a href="https://github.com/cocoshe/I2EBench" target="_blank">Code</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/MCLN.png" class="papericon"></td>
-      <td class="pub_td2">Zhipeng Qian, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Zhekai Lin, Jiayi Ji, Xiawu Zheng, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji
-        <br><b>Multi-branch Collaborative Learning Network for 3D Visual Grounding</b>
-        <br>European Conference on Computer Vision (ECCV), 2024
-        <br>
-      [<a href="https://web3.arxiv.org/abs/2407.05363" target="_blank">arXiv</a>] 
-      [<a href="https://github.com/qzp2018/MCLN" target="_blank">Code</a>]  
-      <!-- [<a href="https://github.com/qzp2018/MCLN" target="_blank">Project Page</a>]   -->
+      <td class="pub_td1"><a class="figure" href="./imgs/xoscar.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/xoscar.png" alt="X-Oscar: A Progressive Framework for High-quality Text-guided 3D Animatable Avatar Generation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">International Conference on Machine Learning (ICML), 2024</p>
+        <h4>X-Oscar: A Progressive Framework for High-quality Text-guided 3D Animatable Avatar Generation</h4>
+        <p><b>Yiwei Ma</b>, Zhekai Lin, Jiayi Ji, Yijun Fan, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2405.00954" target="_blank">arXiv</a>
+          <a href="https://github.com/LinZhekai/X-Oscar" target="_blank">Code</a>
+          <a href="https://xmu-xiaoma666.github.io/Projects/X-Oscar/" target="_blank">Project Page</a>
+        </div>
       </td>
-    </tr>    
-
+    </tr>
     <tr>
-      <td class="pub_td1"> <img src="./imgs/RMSIN.jpg" class="papericon"></td>
-      <td class="pub_td2"> Sihan Liu, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Xiaoqing Zhang,  Haowei Wang,  Jiayi Ji<sup>✉</sup>, Xiaoshuai Sun, Rongrong Ji
-        <br><b>Rotated Multi-Scale Interaction Network for Referring Remote Sensing Image Segmentation</b>
-        <br>Computer Vision and Pattern Recognition Conference (CVPR), 2024
-        <br>
-      [<a href="https://arxiv.org/abs/2312.12470" target="_blank">arXiv</a>] 
-      [<a href="https://github.com/Lsan2401/RMSIN" target="_blank">Code</a>]  
+      <td class="pub_td1"><a class="figure" href="./imgs/XMesh.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/XMesh.png" alt="X-Mesh: Towards Fast and Accurate Text-driven 3D Stylization via Dynamic Textual Guidance"></a></td>
+      <td class="pub_td2">
+        <p class="venue">IEEE International Conference on Computer Vision (ICCV), 2023</p>
+        <h4>X-Mesh: Towards Fast and Accurate Text-driven 3D Stylization via Dynamic Textual Guidance</h4>
+        <p><b>Yiwei Ma</b>, Xiaoqing Zhang, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji, Haowei Wang, Guannan Jiang, Weilin Zhuang, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://openaccess.thecvf.com/content/ICCV2023/html/Ma_X-Mesh_Towards_Fast_and_Accurate_Text-driven_3D_Stylization_via_Dynamic_ICCV_2023_paper.html" target="_blank">PDF</a>
+          <a href="https://arxiv.org/abs/2303.15764" target="_blank">arXiv</a>
+          <a href="https://github.com/xmu-xiaoma666/X-Mesh" target="_blank">Code</a>
+          <a href="https://xmu-xiaoma666.github.io/Projects/X-Mesh/" target="_blank">Project Page</a>
+        </div>
       </td>
-    </tr>    
-  
-    
-      <tr>
-        <td class="pub_td1"> <img src="./imgs/3D-STMN.png" class="papericon"></td>
-        <td class="pub_td2">Changli Wu, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Qi Chen, Haowei Wang, Gen Luo, Jiayi Ji<sup>✉</sup>, Xiaoshuai Sun
-          <br><b>3D-STMN: Dependency-Driven Superpoint-Text Matching Network for End-to-End 3D Referring Expression Segmentation</b>
-          <br>AAAI Conference on Artificial Intelligence (AAAI), 2024
-          <br>
-        [<a href="https://arxiv.org/abs/2308.16632" target="_blank">arXiv</a>] 
-        [<a href="https://github.com/sosppxo/3D-STMN" target="_blank">Code</a>]  
-        [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/28408" target="_blank">PDF</a>]
-        </td>
-      </tr>    
-  
-  
-    
-      <tr>
-        <td class="pub_td1"> <img src="./imgs/XRefSeg3D.png" class="papericon"></td>
-        <td class="pub_td2">Zhipeng Qian, <font color="goldenrod">Yiwei Ma (co-frist author)</font>,  Jiayi Ji, Xiaoshuai Sun <sup>✉</sup>
-          <br><b>X-RefSeg3D: Enhancing Referring 3D Instance Segmentation via Structured Cross-Modal Graph Neural Networks</b>
-          <br>AAAI Conference on Artificial Intelligence (AAAI), 2024
-          <br>
-        [<a href="https://github.com/qzp2018/X-RefSeg3D" target="_blank">Code</a>]  
-        [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/28254" target="_blank">PDF</a>]  
-        </td>
-      </tr>    
-  
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-
-
-
-    
-
-	
-
-  
-
-
-
-
-
-
-
-
-
-
-
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/XCLIP.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/XCLIP.png" alt="X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval"></a></td>
+      <td class="pub_td2">
+        <p class="venue">ACM International Conference on Multimedia (ACM MM), 2022  <em>（Cite: 500+） </em></p>
+        <h4>X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval</h4>
+        <p><b>Yiwei Ma</b>, Guohai Xu, Xiaoshuai Sun<sup>✉</sup>, Ming Yan, Ji Zhang, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://dl.acm.org/doi/abs/10.1145/3503161.3547910" target="_blank">PDF</a>
+          <a href="https://arxiv.org/abs/2207.07285" target="_blank">arXiv</a>
+          <a href="https://github.com/xuguohai/X-CLIP" target="_blank">Code</a>
+          <a href="https://xmu-xiaoma666.github.io/Projects/MM22_XCLIP/" target="_blank">Project Page</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/BEAT.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/BEAT.png" alt="Beat: Bi-directional One-to-Many Embedding Alignment for Text-based Person Retrieval"></a></td>
+      <td class="pub_td2">
+        <p class="venue">ACM International Conference on Multimedia (ACM MM), 2023</p>
+        <h4>Beat: Bi-directional One-to-Many Embedding Alignment for Text-based Person Retrieval</h4>
+        <p><b>Yiwei Ma</b>, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji,  Guannan Jiang, Weilin Zhuang, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://dl.acm.org/doi/10.1145/3581783.3611768" target="_blank">PDF</a>
+          <a href="https://github.com/xmu-xiaoma666/Beat" target="_blank">Code</a>
+          <a href="https://xmu-xiaoma666.github.io/Projects/MM23_BEAT/" target="_blank">Project Page</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/HRSeg.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/HRSeg.png" alt="HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">ACM International Conference on Multimedia (ACM MM), 2025</p>
+        <h4>HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation</h4>
+        <p>Weihuang Lin, <b>Yiwei Ma (co-first author)</b>, Xiaoshuai Sun<sup>✉</sup>, Shuting He, Jiayi Ji, Liujuan Cao, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2507.12883" target="_blank">arXiv</a>
+          <a href="https://github.com/WeihuangLin/HRSeg" target="_blank">Code</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/MCLN.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/MCLN.png" alt="Multi-branch Collaborative Learning Network for 3D Visual Grounding"></a></td>
+      <td class="pub_td2">
+        <p class="venue">European Conference on Computer Vision (ECCV), 2024</p>
+        <h4>Multi-branch Collaborative Learning Network for 3D Visual Grounding</h4>
+        <p>Zhipeng Qian, <b>Yiwei Ma (co-first author)</b>, Zhekai Lin, Jiayi Ji, Xiawu Zheng, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://web3.arxiv.org/abs/2407.05363" target="_blank">arXiv</a>
+          <a href="https://github.com/qzp2018/MCLN" target="_blank">Code</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/RMSIN.jpg" target="_blank"><img loading="lazy" decoding="async" src="./imgs/RMSIN.jpg" alt="Rotated Multi-Scale Interaction Network for Referring Remote Sensing Image Segmentation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">Computer Vision and Pattern Recognition Conference (CVPR), 2024</p>
+        <h4>Rotated Multi-Scale Interaction Network for Referring Remote Sensing Image Segmentation</h4>
+        <p>Sihan Liu, <b>Yiwei Ma (co-first author)</b>, Xiaoqing Zhang,  Haowei Wang,  Jiayi Ji<sup>✉</sup>, Xiaoshuai Sun, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2312.12470" target="_blank">arXiv</a>
+          <a href="https://github.com/Lsan2401/RMSIN" target="_blank">Code</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/3D-STMN.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/3D-STMN.png" alt="3D-STMN: Dependency-Driven Superpoint-Text Matching Network for End-to-End 3D Referring Expression Segmentation"></a></td>
+      <td class="pub_td2">
+        <p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2024</p>
+        <h4>3D-STMN: Dependency-Driven Superpoint-Text Matching Network for End-to-End 3D Referring Expression Segmentation</h4>
+        <p>Changli Wu, <b>Yiwei Ma (co-first author)</b>, Qi Chen, Haowei Wang, Gen Luo, Jiayi Ji<sup>✉</sup>, Xiaoshuai Sun</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2308.16632" target="_blank">arXiv</a>
+          <a href="https://github.com/sosppxo/3D-STMN" target="_blank">Code</a>
+          <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28408" target="_blank">PDF</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="pub_td1"><a class="figure" href="./imgs/XRefSeg3D.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/XRefSeg3D.png" alt="X-RefSeg3D: Enhancing Referring 3D Instance Segmentation via Structured Cross-Modal Graph Neural Networks"></a></td>
+      <td class="pub_td2">
+        <p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2024</p>
+        <h4>X-RefSeg3D: Enhancing Referring 3D Instance Segmentation via Structured Cross-Modal Graph Neural Networks</h4>
+        <p>Zhipeng Qian, <b>Yiwei Ma (co-first author)</b>,  Jiayi Ji, Xiaoshuai Sun <sup>✉</sup></p>
+        <div class="resources">
+          <a href="https://github.com/qzp2018/X-RefSeg3D" target="_blank">Code</a>
+          <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28254" target="_blank">PDF</a>
+        </div>
+      </td>
+    </tr>
   </tbody>
 </table>
-<h3><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></h3>
-<table class="pub_table">
+
+<h3 data-publication-kind="preprint"><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></h3>
+<table class="pub_table" role="presentation">
   <tbody>
-
-    <!-- 一作 -->
     <tr>
-      <td class="pub_td1"> <img src="./imgs/MLLMSelector.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Guohai Xu, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji, Jie Lou, Debing Zhang, Rongrong Ji
-        <br><b>MLLM-Selector: Necessity and Diversity-driven High-value Data Selection for Enhanced Visual Instruction Tuning</b>
-        <br>arXiv preprint arXiv:2503.20502, 2025
-        <br>
-      [<a href="https://arxiv.org/abs/2503.20502" target="_blank">arXiv</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/MLLMSelector.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/MLLMSelector.png" alt="MLLM-Selector: Necessity and Diversity-driven High-value Data Selection for Enhanced Visual Instruction Tuning"></a></td>
+      <td class="pub_td2">
+        <p class="venue">arXiv preprint arXiv:2503.20502, 2025</p>
+        <h4>MLLM-Selector: Necessity and Diversity-driven High-value Data Selection for Enhanced Visual Instruction Tuning</h4>
+        <p><b>Yiwei Ma</b>, Guohai Xu, Xiaoshuai Sun<sup>✉</sup>, Jiayi Ji, Jie Lou, Debing Zhang, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2503.20502" target="_blank">arXiv</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/INFLLaVA.png" class="papericon"></td>
-      <td class="pub_td2"> <font color="goldenrod">Yiwei Ma</font>, Zhibin Wang, Xiaoshuai Sun<sup>✉</sup>, Weihuang Lin, Qiang Zhou, Jiayi Ji, Rongrong Ji
-        <br><b>INF-LLaVA: Dual-perspective Perception for High-Resolution Multimodal Large Language Model</b>
-        <br>arXiv preprint arXiv:2407.16198, 2024
-        <br>
-      [<a href="https://arxiv.org/abs/2407.16198" target="_blank">arXiv</a>]
-      [<a href="https://github.com/WeihuangLin/INF-LLaVA" target="_blank">Code</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/INFLLaVA.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/INFLLaVA.png" alt="INF-LLaVA: Dual-perspective Perception for High-Resolution Multimodal Large Language Model"></a></td>
+      <td class="pub_td2">
+        <p class="venue">arXiv preprint arXiv:2407.16198, 2024</p>
+        <h4>INF-LLaVA: Dual-perspective Perception for High-Resolution Multimodal Large Language Model</h4>
+        <p><b>Yiwei Ma</b>, Zhibin Wang, Xiaoshuai Sun<sup>✉</sup>, Weihuang Lin, Qiang Zhou, Jiayi Ji, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2407.16198" target="_blank">arXiv</a>
+          <a href="https://github.com/WeihuangLin/INF-LLaVA" target="_blank">Code</a>
+        </div>
       </td>
     </tr>
-
-    <!-- 共一 -->
     <tr>
-      <td class="pub_td1"> <img src="./imgs/CIRCoT.png" class="papericon"></td>
-      <td class="pub_td2"> Weihuang Lin, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji
-        <br><b>CIR-CoT: Towards Interpretable Composed Image Retrieval via End-to-End Chain-of-Thought Reasoning</b>
-        <br>arXiv preprint arXiv:2510.08003, 2025
-        <br>
-      [<a href="https://arxiv.org/abs/2510.08003" target="_blank">arXiv</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/CIRCoT.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/CIRCoT.png" alt="CIR-CoT: Towards Interpretable Composed Image Retrieval via End-to-End Chain-of-Thought Reasoning"></a></td>
+      <td class="pub_td2">
+        <p class="venue">arXiv preprint arXiv:2510.08003, 2025</p>
+        <h4>CIR-CoT: Towards Interpretable Composed Image Retrieval via End-to-End Chain-of-Thought Reasoning</h4>
+        <p>Weihuang Lin, <b>Yiwei Ma (co-first author)</b>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2510.08003" target="_blank">arXiv</a>
+        </div>
       </td>
     </tr>
-
     <tr>
-      <td class="pub_td1"> <img src="./imgs/AnyTo3D.png" class="papericon"></td>
-      <td class="pub_td2"> Yijun Fan, <font color="goldenrod">Yiwei Ma (co-frist author)</font>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji
-        <br><b>Any-to-3D Generation via Hybrid Diffusion Supervision</b>
-        <br>arXiv preprint arXiv:2411.14715, 2024
-        <br>
-      [<a href="https://arxiv.org/abs/2411.14715" target="_blank">arXiv</a>]
+      <td class="pub_td1"><a class="figure" href="./imgs/AnyTo3D.png" target="_blank"><img loading="lazy" decoding="async" src="./imgs/AnyTo3D.png" alt="Any-to-3D Generation via Hybrid Diffusion Supervision"></a></td>
+      <td class="pub_td2">
+        <p class="venue">arXiv preprint arXiv:2411.14715, 2024</p>
+        <h4>Any-to-3D Generation via Hybrid Diffusion Supervision</h4>
+        <p>Yijun Fan, <b>Yiwei Ma (co-first author)</b>, Jiayi Ji, Xiaoshuai Sun<sup>✉</sup>, Rongrong Ji</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2411.14715" target="_blank">arXiv</a>
+        </div>
       </td>
     </tr>
-
   </tbody>
 </table>
 
 
 
-<h2><span class="lang-en">Projects</span><span class="lang-zh">代表项目</span><a name="projects"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-<h3></h3>
-<table class="pub_table">
-  <tr>
-    <td class="pub_td1"> <img src="./imgs/attention_git.png" class="papericon"></td>
-    <td class="pub_td2">
-      <br><b>External-Attention-pytorch</b>
-      <br>Pytorch implementation of various Attention Mechanisms, MLP, Re-parameter, Convolution, which is helpful to further understand papers.<br>
-      [<a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">github </a>] <font color="#FF0000"><i><b>(12,000+ stars)</b></i></font>
-    </td>
-  </tr>
-</table>
+  <button id="all-papers" type="button" aria-expanded="false" hidden></button>
+</section>
+<section class="chapter split project">
+  <h2 id="projects"><span class="lang-en">Projects</span><span class="lang-zh">代表项目</span></h2>
+  <div>
+    <h3><a href="https://github.com/xmu-xiaoma666/External-Attention-pytorch" target="_blank">External-Attention-pytorch<i class="external" aria-hidden="true"></i></a></h3>
+    <p class="lang-en">PyTorch implementations of attention mechanisms, MLPs, reparameterization and convolution modules.</p>
+    <p class="lang-zh">用 PyTorch 复现论文中的注意力机制、MLP、重参数化与卷积模块。</p>
+    <div class="resources"><span>12.2k+ GitHub stars</span><a class="figure-link" href="./imgs/attention_git.png" target="_blank"><span class="lang-en">Preview</span><span class="lang-zh">预览</span></a></div>
+  </div>
+</section>
 
-
-
-<h2><span class="lang-en">Patent</span><span class="lang-zh">发明专利</span><a name="patent"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
-<h3></h3>
+<details class="archive" id="patent">
+<summary><h2><span class="lang-en">Patents</span><span class="lang-zh">发明专利</span></h2></summary>
 <table class="pub_table">
   <tbody>
 
@@ -551,7 +611,15 @@
 
 
 
-<h2><span class="lang-en">Major Awards</span><span class="lang-zh">主要奖项</span><a name="awards"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
+</details>
+<details class="archive" id="awards">
+<summary><h2><span class="lang-en">Major awards</span><span class="lang-zh">主要奖项</span></h2></summary>
+      <div class="hero-honors">
+        <span class="honor-chip"><b>3×</b>&nbsp;<span class="lang-zh">国家奖学金</span><span class="lang-en">National Scholarship</span></span>
+        <span class="honor-chip"><b>9×</b>&nbsp;<span class="lang-zh">顶尖人才计划 Offer</span><span class="lang-en">Top-Talent Offers</span></span>
+        <span class="honor-chip"><b>1×</b>&nbsp;<span class="lang-zh">国自然青基</span><span class="lang-en">NSFC Youth (青基)</span></span>
+        <span class="honor-chip"><b>1×</b>&nbsp;<span class="lang-zh">中国科协青托</span><span class="lang-en">CAST Young Elite (青托)</span></span>
+      </div>
 
 <ul>
   <li class="lang-en"><b>2026 Top-Talent Program Offers (9):</b> Xiaohongshu Red Star, Tencent Qingyun, Tongyi Alibaba Star, ByteDance Jindouyun, Ant Star, Huawei Genius Youth, Meituan Beidou, Xiaomi Top Talent, JD TGT</li>
@@ -580,7 +648,9 @@
   <li class="lang-zh">  厦门大学万得奖学金，2022  </li>
 </ul>
 
-<h2><span class="lang-en">Professional Activities</span><span class="lang-zh">学术活动</span><a name="activities"></a>&nbsp;&nbsp;&nbsp;<a style=" color:#9D849A; font-size:15px;" href="#top"><span class="lang-en">[back top]</span><span class="lang-zh">[返回顶部]</span></a></h2>
+</details>
+<details class="archive" id="activities">
+<summary><h2><span class="lang-en">Professional activities</span><span class="lang-zh">学术活动</span></h2></summary>
 <ul>
   <li><b><span class="lang-en">Area Chair:</span><span class="lang-zh">领域主席：</span></b>
     <ul>
@@ -612,8 +682,14 @@
   </li>
 </ul>
 
+</details>
 </div>
-</div>
+</main>
+<footer><div class="wrap"><span>Yiwei Ma <span aria-hidden="true">/</span> 马祎炜</span><a href="#top"><span class="lang-en">Back to top</span><span class="lang-zh">返回顶部</span><img src="./imgs/icons/arrow-up.svg" alt="" width="15" height="15"></a></div></footer>
+<dialog id="viewer" aria-labelledby="figure-caption">
+  <div><h3 id="figure-caption"></h3><form method="dialog"><button class="icon-button" aria-label="Close" title="Close"><img src="./imgs/icons/x.svg" alt="" width="19" height="19"></button></form></div>
+  <a target="_blank" rel="noopener"><img alt=""></a>
+</dialog>
 
 <script src="./imgs/site.js"></script>
 </body>
