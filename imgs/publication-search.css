@@ -24,6 +24,20 @@
 .publication-summary button:hover { text-decoration: underline; text-underline-offset: .18em; }
 .publication-scholar { justify-self: end; font-size: 14px; }
 #publication-count { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cite-button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.cite-button::before { content: ''; width: 14px; height: 14px; background: url(icons/quote.svg) center / contain no-repeat; filter: invert(var(--icon)); opacity: .72; }
+.cite-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+#citation { width: 660px; }
+#bibtex {
+  margin: 0; padding: 16px; max-height: 55svh; overflow: auto; background: light-dark(white,#09090a);
+  border: 1px solid var(--line); border-radius: 6px; color: var(--ink); white-space: pre-wrap;
+  overflow-wrap: anywhere; font: 13px/1.65 ui-monospace, Menlo, Consolas, monospace;
+}
+.download .glyph { background-image: url(icons/download.svg); }
+.copy { min-width: 125px; padding: 0 12px; justify-content: center; color: white; background: #0066cc; border-radius: 30px; }
+.copy:hover { background: #005ab5; }
+.copy .glyph { background-image: url(icons/copy.svg); filter: invert(1); }
+.copied .glyph { background-image: url(icons/check.svg); }
 #all-papers { margin: 25px auto 0; color: var(--accent); padding: 8px 14px; font-weight: 500; gap: 6px; }
 :is(#all-papers,#toggle-papers)::after { content: ''; background: url(icons/chevron-down.svg) center/contain no-repeat; filter: invert(var(--icon)); width: 1.1em; height: 1.1em; }
 :is(#all-papers,#toggle-papers)[aria-expanded="true"]::after { transform: rotate(180deg); }

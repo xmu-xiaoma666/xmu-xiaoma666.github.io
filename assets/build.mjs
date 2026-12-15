@@ -10,7 +10,7 @@ const {outputFiles} = await build({
     'hero-scene.bundle': 'assets/hero-scene.js'
   },
   outdir: 'imgs',
-  loader: { '.svg': 'dataurl' },
+  loader: { '.svg': 'dataurl', '.webp': 'dataurl' },
   bundle: true,
   write: false,
   minify: true,
@@ -19,9 +19,13 @@ const {outputFiles} = await build({
   legalComments: 'linked'
 });
 
-// Keep index.html editable and self-contained; only the marked blocks are generated.
+// Keep the small fallback after the heading instead of blocking paint on image data in CSS.
 const page = new URL('../index.html', import.meta.url);
 let html = await readFile(page, 'utf8');
+const preview = await readFile(new URL('../imgs/ribbon-preview.webp', import.meta.url));
+html = html.replace(/(<img class="ribbon-preview" [^>]*src=")[^"]*"/, `$1data:image/webp;base64,${preview.toString('base64')}"`);
+
+// Only the marked style and script blocks are bundled.
 for (const file of outputFiles) {
   const name = basename(file.path);
   if (name === 'hero-scene.bundle.js') {

@@ -1,26 +1,48 @@
 import './site.css';
 import './publication-search.css';
 import './publication-search.js';
+import './paper-tools.js';
 import '../assets/model-art.js';
+
+// A native lazy image may start several screens early. Reserve the portrait's
+// space and wait until the reader approaches it before fetching the full photo.
+const portrait = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  delete document.documentElement.dataset.defer;
+}, { rootMargin: '240px 0px' });
 
 // Keep the page interactive even if the optional WebGL bundle stalls.
 const scene = document.querySelector('.hero-scene');
+function useFullPoster() {
+  delete document.documentElement.dataset.interactive;
+}
 const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
   const script = document.createElement('script');
   script.src = document.querySelector('script[data-scene]').dataset.scene;
   script.async = true;
+  script.onerror = useFullPoster;
+  script.onload = () => {
+    const canvas = scene.querySelector('canvas');
+    if (canvas) canvas.addEventListener('webglcontextlost', useFullPoster, { once: true });
+    else useFullPoster();
+  };
   document.head.append(script);
-});
-// Let the browser land on a deep link before testing hero visibility.
+}, { rootMargin: '-80px 0px 0px' });
+function observeMedia() {
+  portrait.observe(document.querySelector('.portrait-frame'));
+  observer.observe(scene);
+}
+// Let the browser land on a deep link before testing visibility.
 if (document.documentElement.hasAttribute('data-jump')) {
   window.addEventListener('pageshow', () => requestAnimationFrame(() => {
     delete document.documentElement.dataset.jump;
-    observer.observe(scene);
+    observeMedia();
   }), {once: true});
 } else {
-  observer.observe(scene);
+  observeMedia();
 }
 
 function setLang(lang){
@@ -105,25 +127,6 @@ themeButtons.forEach(button => button.addEventListener('click', () => {
 }));
 syncAppearance();
 new MutationObserver(syncAppearance).observe(document.body, {attributes: true, attributeFilter: ['data-lang']});
-
-const viewer = document.getElementById('viewer');
-const largeImage = viewer.querySelector('a img');
-document.querySelectorAll('.figure, .figure-link').forEach(link => {
-  link.addEventListener('click', event => {
-    if (!viewer.showModal || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    const title = link.closest('details, tr, .project').querySelector('summary, h4, h3').innerText;
-    const close = viewer.querySelector('button');
-    close.title = document.body.dataset.lang === 'zh' ? '关闭' : 'Close';
-    close.setAttribute('aria-label', close.title);
-    document.getElementById('figure-caption').textContent = title;
-    largeImage.alt = link.querySelector('img')?.alt || title;
-    largeImage.parentElement.href = largeImage.src = link.href;
-    viewer.showModal();
-  });
-});
-viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-viewer.addEventListener('close', () => largeImage.removeAttribute('src'));
 
 function openArchive() {
   const archive = document.getElementById(location.hash.slice(1));
